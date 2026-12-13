@@ -1,4 +1,4 @@
-import React, { useEffect } from 'react';
+import React, { useEffect, useState } from 'react';
 import BuildRoundedIcon from '@mui/icons-material/BuildRounded';
 import SpeedRoundedIcon from '@mui/icons-material/SpeedRounded';
 import CalendarMonthRoundedIcon from '@mui/icons-material/CalendarMonthRounded';
@@ -10,6 +10,9 @@ import EngineeringRoundedIcon from '@mui/icons-material/EngineeringRounded';
 import PhoneInTalkRoundedIcon from '@mui/icons-material/PhoneInTalkRounded';
 import CheckCircleRoundedIcon from '@mui/icons-material/CheckCircleRounded';
 import FollowUs from "./components/FollowUs";
+import ImageLightbox from "./components/ImageLightbox";
+import { Carousel } from 'bootstrap';
+
 
 const WHATSAPP_NUMBER = '918129343792';
 
@@ -32,6 +35,59 @@ function sendToWhatsApp(event, heading, fields) {
 }
 
 export default function App() {
+
+  const [lightbox, setLightbox] = useState(null);
+
+  // Workshop images
+  const workshopImages = [
+    "images/workshop6.jpg",
+    "images/15.jpeg",
+    "images/16.jpeg",
+    "images/18.jpg"
+  ];
+
+  // Service images
+  const serviceImages = [
+    "images/23.jpg",
+    "images/19.jpg",
+    "images/21.jpg"
+  ];
+
+  // Mechanical images
+  const mechanicalImages = [
+    "images/14.jpeg",
+    "images/20.jpg",
+    "images/24.jpg"
+
+  ];
+
+  // Restoration images
+  const restorationImages = [
+    "images/25.jpg",
+    "images/26.jpg",
+    "images/27.jpg"
+  ];
+
+  // Customisation images
+  const customImages = [
+    "images/28.jpg",
+    "images/29.jpg",
+    "images/30.jpg",
+    "images/29.jpg",
+    "images/30.jpg",
+    "images/29.jpg"
+  ];
+
+  // Custom workshop images
+  const customWorkshopImages = [
+    "images/32.jpg",
+    "images/33.jpg",
+    "images/34.jpg",
+    "images/35.jpg",
+    "images/36.jpg",
+    "images/37.jpg"
+  ];
+
   useEffect(() => {
     const input = document.getElementById('bDate');
     if (input) {
@@ -56,6 +112,44 @@ export default function App() {
     revealTargets.forEach((element) => observer.observe(element));
     return () => observer.disconnect();
   }, []);
+
+  // AUTOMATIC GALLERY CAROUSELS - 2 SECONDS
+  useEffect(() => {
+    const carouselIds = [
+      'workshopCarousel',
+      'serviceCarousel',
+      'mechanicalCarousel',
+      'restorationCarousel',
+      'customCarousel',
+      'customCarousel2'
+    ];
+
+    const carouselInstances = carouselIds
+      .map((id) => {
+        const element = document.getElementById(id);
+
+        if (!element) return null;
+
+        const carousel = Carousel.getOrCreateInstance(element, {
+          interval: 2000,
+          ride: 'carousel',
+          pause: false,
+          wrap: true
+        });
+
+        carousel.cycle();
+
+        return carousel;
+      })
+      .filter(Boolean);
+
+    return () => {
+      carouselInstances.forEach((carousel) => carousel.dispose());
+    };
+  }, []);
+
+
+
 
   const handleBookingSubmit = (event) => sendToWhatsApp(event, 'book a service', [
     ['Name', 'name'], ['Mobile number', 'phone'], ['Motorcycle model', 'model'],
@@ -114,13 +208,13 @@ export default function App() {
           <div className="collapse navbar-collapse" id="navMain">
             <ul className="navbar-nav ms-auto align-items-lg-center gap-lg-3">
               <li className="nav-item">
-                <a className="nav-link" href="#services">Services</a>
+                <a className="nav-link" href="#aboutus">ABOUT US </a>
               </li>
               <li className="nav-item">
-                <a className="nav-link" href="#workshop">Workshop</a>
+                <a className="nav-link" href="#gallery">GALLERY</a>
               </li>
               <li className="nav-item">
-                <a className="nav-link" href="#about">About</a>
+                <a className="nav-link" href="#about"> FIND OUR WORKSHOP</a>
               </li>
               <li className="nav-item">
                 <a className="nav-link" href="#enquiry">Enquiry</a>
@@ -145,7 +239,7 @@ export default function App() {
               <h1>THE SPIRIT OF<br /><em>THE BULLET.</em></h1>
               <p className="hero-lead">Precision care. Timeless machines. Every ride deserves craftsmanship that goes beyond the
                 ordinary.</p>
-              <div className="d-flex flex-wrap gap-3 mt-4"><a className="btn btn-gold" href="#booking">BOOK YOUR SERVICE <ArrowOutwardRoundedIcon className="mui-button-icon" /></a><a className="btn btn-outline-light-custom" href="#services">EXPLORE OUR SERVICES</a></div>
+              <div className="d-flex flex-wrap gap-3 mt-4"><a className="btn btn-gold" href="#booking">BOOK YOUR SERVICE <ArrowOutwardRoundedIcon className="mui-button-icon" /></a><a className="btn btn-outline-light-custom" href="#gallery">EXPLORE OUR SERVICES</a></div>
               <div className="hero-note"><span className="note-line"></span> BHARATH TWO WHEELERS <span className="note-sep">/</span>
                 BUILT AROUND YOUR RIDE</div>
             </div>
@@ -177,7 +271,7 @@ export default function App() {
             <div><CheckCircleRoundedIcon /><span><b>HONEST WORK</b><small>Clear communication</small></span></div>
           </div>
         </section>
-        <section className="section services" id="services">
+        <section className="section services" id="aboutus">
           <div className="container">
             <div className="row align-items-center g-5">
               {/*  LEFT: MOTORCYCLE IMAGE CAROUSEL  */}
@@ -192,7 +286,7 @@ export default function App() {
                   </div>
                   <div className="carousel-inner">
                     <div className="carousel-item active">
-                      <img src="images/4.jpg" className="d-block w-100" alt="Royal Enfield Motorcycle" />
+                      <img src="images/27.jpg" className="d-block w-100" alt="Royal Enfield Motorcycle" />
                       <div className="carousel-caption">
                         <h5>BUILT WITH PASSION</h5>
                         <p>Every ride deserves perfection.</p>
@@ -239,7 +333,7 @@ export default function App() {
               </div>
               {/*  RIGHT: EXISTING ABOUT CONTENT  */}
               <div className="col-lg-7 about-copy">
-                <div className="eyebrow"><i></i> OUR APPROACH</div>
+                <div className="eyebrow"><i></i> ABOUT US</div>
                 <h2>MORE THAN A WORKSHOP.<br />
                   <em>A PLACE FOR ENFIELD PEOPLE.</em>
                 </h2>
@@ -263,165 +357,239 @@ export default function App() {
             </div>
           </div>
         </section>
-        <section className="work-gallery section-pad" id="work">
+
+
+
+        <section className="work-gallery section-pad" id="gallery">
           <div className="container">
             <div className="section-head">
               <h2>Where machines <em> come alive.</em></h2>
             </div>
+
             <div className="gallery-grid">
-              {/*  Image 1  */}
+
+              {/* 01 - WORKSHOP CAROUSEL */}
               <div className="gallery-item gallery-large workshop-carousel">
-                <div id="workshopCarousel" className="carousel slide" data-bs-ride={"carousel"}>
+                <div id="workshopCarousel" className="carousel slide" data-bs-ride="carousel" data-bs-interval="2000">
                   <div className="carousel-inner">
-                    <div className="carousel-item active">
-                      <img src="images/9.jpg" className="d-block w-100" alt="Workshop Image 1" />
-                    </div>
-                    <div className="carousel-item">
-                      <img src="images/11.jpg" className="d-block w-100" alt="Workshop Image 2" />
-                    </div>
-                    <div className="carousel-item">
-                      <img src="images/12.jpg" className="d-block w-100" alt="Workshop Image 3" />
-                    </div>
-                    <div className="carousel-item">
-                      <img src="images/workshop4.jpg" className="d-block w-100" alt="Workshop Image 4" />
-                    </div>
+
+                    {workshopImages.map((img, index) => (
+                      <div className={`carousel-item ${index === 0 ? "active" : ""}`} key={img}>
+                        <img
+                          src={img}
+                          className="d-block w-100"
+                          alt={`Workshop Image ${index + 1}`}
+                          onClick={() => setLightbox({ images: workshopImages, index })}
+                          style={{ cursor: "zoom-in" }}
+                        />
+                      </div>
+                    ))}
+
                   </div>
-                  {/*  Previous  */}
-                  <button className="carousel-control-prev" type="button" data-bs-target={"#workshopCarousel"} data-bs-slide={"prev"}>
+
+                  <button className="carousel-control-prev" type="button"
+                    data-bs-target="#workshopCarousel" data-bs-slide="prev">
                     <span className="carousel-control-prev-icon"></span>
                   </button>
-                  {/*  Next  */}
-                  <button className="carousel-control-next" type="button" data-bs-target={"#workshopCarousel"} data-bs-slide={"next"}>
+
+                  <button className="carousel-control-next" type="button"
+                    data-bs-target="#workshopCarousel" data-bs-slide="next">
                     <span className="carousel-control-next-icon"></span>
                   </button>
                 </div>
+
                 <div className="gallery-overlay">
-                  <span>01 / WORKSHOP</span>
-                  <h3>Our Workshop</h3>
+                  <span>01 / BHARATH TWO WHEELERS WORKSHOP</span>
+                  <h3>Our Bharath Two Wheelers Workshop</h3>
                 </div>
               </div>
-              {/*  Image 2  */}
-              {/*  Image 2: Service Carousel  */}
+
+
+              {/* 02 - SERVICE CAROUSEL */}
               <div className="gallery-item service-carousel">
-                <div id="serviceCarousel" className="carousel slide" data-bs-ride={"carousel"}>
+                <div id="serviceCarousel" className="carousel slide" data-bs-ride="carousel">
                   <div className="carousel-inner">
-                    <div className="carousel-item active">
-                      <img src="images/workshop2.jpg" alt="Service 1" />
-                    </div>
-                    <div className="carousel-item">
-                      <img src="images/service2.jpg" alt="Service 2" />
-                    </div>
-                    <div className="carousel-item">
-                      <img src="images/service3.jpg" alt="Service 3" />
-                    </div>
+
+                    {serviceImages.map((img, index) => (
+                      <div className={`carousel-item ${index === 0 ? "active" : ""}`} key={img}>
+                        <img
+                          src={img}
+                          alt={`Service ${index + 1}`}
+                          onClick={() => setLightbox({ images: serviceImages, index })}
+                          style={{ cursor: "zoom-in" }}
+                        />
+                      </div>
+                    ))}
+
                   </div>
-                  <button className="carousel-control-prev" type="button" data-bs-target={"#serviceCarousel"} data-bs-slide={"prev"}>
+
+                  <button className="carousel-control-prev" type="button"
+                    data-bs-target="#serviceCarousel" data-bs-slide="prev">
                     <span className="carousel-control-prev-icon"></span>
                   </button>
-                  <button className="carousel-control-next" type="button" data-bs-target={"#serviceCarousel"} data-bs-slide={"next"}>
+
+                  <button className="carousel-control-next" type="button"
+                    data-bs-target="#serviceCarousel" data-bs-slide="next">
                     <span className="carousel-control-next-icon"></span>
                   </button>
                 </div>
+
                 <div className="gallery-overlay">
                   <span>02 / SERVICE</span>
                   <h3>Precision Service</h3>
                 </div>
               </div>
-              {/*  Image 3: Mechanical Carousel  */}
+
+
+              {/* 03 - MECHANICAL CAROUSEL */}
               <div className="gallery-item">
-                <div id="mechanicalCarousel" className="carousel slide" data-bs-ride={"carousel"}>
+                <div id="mechanicalCarousel" className="carousel slide" data-bs-ride="carousel">
                   <div className="carousel-inner">
-                    <div className="carousel-item active">
-                      <img src="images/workshop3.jpg" alt="Mechanical 1" />
-                    </div>
-                    <div className="carousel-item">
-                      <img src="images/mechanical2.jpg" alt="Mechanical 2" />
-                    </div>
+
+                    {mechanicalImages.map((img, index) => (
+                      <div className={`carousel-item ${index === 0 ? "active" : ""}`} key={img}>
+                        <img
+                          src={img}
+                          alt={`Mechanical ${index + 1}`}
+                          onClick={() => setLightbox({ images: mechanicalImages, index })}
+                          style={{ cursor: "zoom-in" }}
+                        />
+                      </div>
+                    ))}
+
                   </div>
-                  <button className="carousel-control-prev" type="button" data-bs-target={"#mechanicalCarousel"} data-bs-slide={"prev"}>
+
+                  <button className="carousel-control-prev" type="button"
+                    data-bs-target="#mechanicalCarousel" data-bs-slide="prev">
                     <span className="carousel-control-prev-icon"></span>
                   </button>
-                  <button className="carousel-control-next" type="button" data-bs-target={"#mechanicalCarousel"} data-bs-slide={"next"}>
+
+                  <button className="carousel-control-next" type="button"
+                    data-bs-target="#mechanicalCarousel" data-bs-slide="next">
                     <span className="carousel-control-next-icon"></span>
                   </button>
                 </div>
+
                 <div className="gallery-overlay">
                   <span>03 / MECHANICAL</span>
-                  <h3>Engine & Repairs</h3>
+                  <h3>Engine &amp; Repairs</h3>
                 </div>
               </div>
-              {/*  Image 4: Restoration Carousel  */}
+
+
+              {/* 04 - RESTORATION CAROUSEL */}
               <div className="gallery-item">
-                <div id="restorationCarousel" className="carousel slide" data-bs-ride={"carousel"}>
+                <div id="restorationCarousel" className="carousel slide" data-bs-ride="carousel">
                   <div className="carousel-inner">
-                    <div className="carousel-item active">
-                      <img src="images/workshop4.jpg" alt="Restoration 1" />
-                    </div>
-                    <div className="carousel-item">
-                      <img src="images/restoration2.jpg" alt="Restoration 2" />
-                    </div>
+
+                    {restorationImages.map((img, index) => (
+                      <div className={`carousel-item ${index === 0 ? "active" : ""}`} key={img}>
+                        <img
+                          src={img}
+                          alt={`Restoration ${index + 1}`}
+                          onClick={() => setLightbox({ images: restorationImages, index })}
+                          style={{ cursor: "zoom-in" }}
+                        />
+                      </div>
+                    ))}
+
                   </div>
-                  <button className="carousel-control-prev" type="button" data-bs-target={"#restorationCarousel"} data-bs-slide={"prev"}>
+
+                  <button className="carousel-control-prev" type="button"
+                    data-bs-target="#restorationCarousel" data-bs-slide="prev">
                     <span className="carousel-control-prev-icon"></span>
                   </button>
-                  <button className="carousel-control-next" type="button" data-bs-target={"#restorationCarousel"} data-bs-slide={"next"}>
+
+                  <button className="carousel-control-next" type="button"
+                    data-bs-target="#restorationCarousel" data-bs-slide="next">
                     <span className="carousel-control-next-icon"></span>
                   </button>
                 </div>
+
                 <div className="gallery-overlay">
                   <span>04 / RESTORATION</span>
                   <h3>Built with Craft</h3>
                 </div>
               </div>
-              {/*  Image 5: Customisation Carousel  */}
+
+
+              {/* 05 - CUSTOMISATION CAROUSEL */}
               <div className="gallery-item">
-                <div id="customCarousel" className="carousel slide" data-bs-ride={"carousel"}>
+                <div id="customCarousel" className="carousel slide" data-bs-ride="carousel">
                   <div className="carousel-inner">
-                    <div className="carousel-item active">
-                      <img src="images/workshop5.jpg" alt="Custom 1" />
-                    </div>
-                    <div className="carousel-item">
-                      <img src="images/custom2.jpg" alt="Custom 2" />
-                    </div>
+
+                    {customImages.map((img, index) => (
+                      <div className={`carousel-item ${index === 0 ? "active" : ""}`} key={img}>
+                        <img
+                          src={img}
+                          alt={`Custom ${index + 1}`}
+                          onClick={() => setLightbox({ images: customImages, index })}
+                          style={{ cursor: "zoom-in" }}
+                        />
+                      </div>
+                    ))}
+
                   </div>
-                  <button className="carousel-control-prev" type="button" data-bs-target={"#customCarousel"} data-bs-slide={"prev"}>
+
+                  <button className="carousel-control-prev" type="button"
+                    data-bs-target="#customCarousel" data-bs-slide="prev">
                     <span className="carousel-control-prev-icon"></span>
                   </button>
-                  <button className="carousel-control-next" type="button" data-bs-target={"#customCarousel"} data-bs-slide={"next"}>
+
+                  <button className="carousel-control-next" type="button"
+                    data-bs-target="#customCarousel" data-bs-slide="next">
                     <span className="carousel-control-next-icon"></span>
                   </button>
                 </div>
+
                 <div className="gallery-overlay">
                   <span>05 / CUSTOM</span>
                   <h3>Custom Creations</h3>
                 </div>
               </div>
-              {/*  Image 6: Custom Workshop Carousel  */}
+
+
+              {/* 06 - CUSTOM WORKSHOP CAROUSEL */}
               <div className="gallery-item">
-                <div id="customCarousel2" className="carousel slide" data-bs-ride={"carousel"}>
+                <div id="customCarousel2" className="carousel slide" data-bs-ride="carousel">
                   <div className="carousel-inner">
-                    <div className="carousel-item active">
-                      <img src="images/workshop5.jpg" alt="Custom Workshop 1" />
-                    </div>
-                    <div className="carousel-item">
-                      <img src="images/custom3.jpg" alt="Custom Workshop 2" />
-                    </div>
+
+                    {customWorkshopImages.map((img, index) => (
+                      <div className={`carousel-item ${index === 0 ? "active" : ""}`} key={img}>
+                        <img
+                          src={img}
+                          alt={`Custom Workshop ${index + 1}`}
+                          onClick={() => setLightbox({ images: customWorkshopImages, index })}
+                          style={{ cursor: "zoom-in" }}
+                        />
+                      </div>
+                    ))}
+
                   </div>
-                  <button className="carousel-control-prev" type="button" data-bs-target={"#customCarousel2"} data-bs-slide={"prev"}>
+
+                  <button className="carousel-control-prev" type="button"
+                    data-bs-target="#customCarousel2" data-bs-slide="prev">
                     <span className="carousel-control-prev-icon"></span>
                   </button>
-                  <button className="carousel-control-next" type="button" data-bs-target={"#customCarousel2"} data-bs-slide={"next"}>
+
+                  <button className="carousel-control-next" type="button"
+                    data-bs-target="#customCarousel2" data-bs-slide="next">
                     <span className="carousel-control-next-icon"></span>
                   </button>
                 </div>
+
                 <div className="gallery-overlay">
                   <span>06 / CUSTOM</span>
-                  <h3>Custom Creations</h3>
+                  <h3>Custom Build</h3>
                 </div>
               </div>
+
             </div>
           </div>
         </section>
+
+
+
         <section className="about-section section" id="about">
           <div className="container">
             <div className="row align-items-center g-5">
@@ -433,29 +601,70 @@ export default function App() {
                 </div>
               </div>
               {/*  RIGHT: ABOUT CONTENT  */}
+
               <div className="col-lg-7 about-copy">
-                <div className="eyebrow"><i></i> OUR APPROACH</div>
-                <h2>
-                  MORE THAN A WORKSHOP.<br />
-                  <em>A PLACE FOR ENFIELD PEOPLE.</em>
-                </h2>
-                <p>
-                  At Bharath Two Wheelers, we believe a motorcycle deserves more
-                  than a quick fix. Whether it needs routine attention, a difficult
-                  repair or a thoughtful restoration, our focus is careful
-                  workmanship and clear communication.
-                </p>
-                <p>
-                  We are an independent workshop with a passion for Royal Enfield
-                  motorcycles. Get in touch to discuss your bike and the work you
-                  have in mind.
-                </p>
-                <div className="values">
-                  <div><b>CRAFT</b><small>Attention to detail</small></div>
-                  <div><b>TRUST</b><small>Clear communication</small></div>
-                  <div><b>LEGACY</b><small>Respect for every ride</small></div>
+
+                <div className="eyebrow">
+                  <i></i> FIND OUR WORKSHOP
                 </div>
+
+                <h2>
+                  VISIT <em>BHARATH TWO WHEELERS.</em>
+                  <br />
+                  YOUR RIDE IS IN GOOD HANDS.
+                </h2>
+
+                <p>
+                  Looking for a trusted place to service, repair or restore your
+                  Royal Enfield? Visit Bharath Two Wheelers and let us take care
+                  of your motorcycle with attention and craftsmanship.
+                </p>
+
+                <p>
+                  Our workshop is located at Pezhummoodu, Kerala – 695574.
+                  Use the Google Map to view our location and get directions
+                  to reach us.
+                </p>
+
+                <div className="values">
+                  <div>
+                    <b>LOCATION</b>
+                    <small>Pezhummoodu, Kerala</small>
+                  </div>
+
+                  <div>
+                    <b>SPECIALITY</b>
+                    <small>Royal Enfield Workshop</small>
+                  </div>
+
+                  <div>
+                    <b>CONTACT</b>
+                    <small>+91 81293 43792</small>
+                  </div>
+                </div>
+
+                <div className="d-flex flex-wrap gap-3 mt-4">
+                  <a
+                    href="https://www.google.com/maps/search/?api=1&query=Bharath+Two+Wheelers+Pezhummoodu"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="btn btn-gold"
+                  >
+                    GET DIRECTIONS ↗
+                  </a>
+
+                  <a
+                    href="https://wa.me/918129343792"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="btn btn-outline-light-custom"
+                  >
+                    CONTACT WORKSHOP
+                  </a>
+                </div>
+
               </div>
+
             </div>
           </div>
         </section>
@@ -596,6 +805,15 @@ export default function App() {
         </div>
       </footer>
       <a className="floating-wa" href="https://wa.me/918129343792?text=Hello%20Bharath%20Two%20Wheelers%2C%20I%20would%20like%20to%20know%20more." target="_blank" rel="noopener" aria-label={"Chat on WhatsApp"}><WhatsAppIcon /></a>
+
+      {lightbox && (
+        <ImageLightbox
+          images={lightbox.images}
+          activeIndex={lightbox.index}
+          onClose={() => setLightbox(null)}
+        />
+      )}
+
 
 
 
